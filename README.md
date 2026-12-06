@@ -256,6 +256,18 @@ the fact that decided it. On a release tracker the rule that does most of the
 sorting is that an issue filed while reviewing an MR belongs to the milestone
 that MR ships in.
 
+### `/performance` — estimate, measure, then optimise
+
+Turns Jeff Dean and Sanjay Ghemawat's
+[Performance Hints](https://abseil.io/fast/hints.html) into a process.
+`SKILL.md` classifies the code, estimates its cost, records a baseline,
+then reads the profile's shape to pick one reference file of techniques.
+Every change is re-measured against the same baseline and reported as before/after.
+
+The references paraphrase the page's techniques and map each one to TypeScript/Node and Python,
+with C++ and Protocol Buffer specifics kept in their own files.
+The skill triggers on its own when a task is about speed, latency, memory or allocations.
+
 ## Layout
 
 ```
@@ -271,6 +283,9 @@ skills/   grill-team/
             SKILL.md             # classify → ground in docs/code → sharpen or defer → label → create
           milestone/
             SKILL.md             # read milestones → batch issues → fan out triage agents → apply → verify
+          performance/
+            SKILL.md             # classify → estimate → baseline → route by profile shape → re-measure
+            references/          # techniques by problem: algorithms, avoid-work, allocations, memory, …
 install.sh                       # symlinks skills/ → ~/.claude/skills
 ```
 
