@@ -268,6 +268,14 @@ The references paraphrase the page's techniques and map each one to TypeScript/N
 with C++ and Protocol Buffer specifics kept in their own files.
 The skill triggers on its own when a task is about speed, latency, memory or allocations.
 
+### `/skill-issue` — report a defect in one of these skills
+
+Each skill ends with a footer that tells the agent to call the Skill tool with `"skill-issue"` if the instructions fail or need a workaround.
+`skill-issue` makes sure that the failure is a defect in the skill, not an outage, a permission problem or a slow command.
+The agent writes a report with what it did, what happened, and the workaround or the recommended fix.
+It removes all data from the project of the user, shows the report, and files it on GitHub only after the user says "yes".
+It files with `gh issue create`, or gives the user a prefilled `issues/new` link if `gh` is not logged in.
+
 ## Layout
 
 ```

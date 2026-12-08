@@ -65,3 +65,5 @@ Split the work this way: you read the milestones and apply every write; each age
 
 - Assign only to milestones that already exist. A new milestone is a planning decision: suggest it, do not create it.
 - Treat a batch that comes back unanimous as a reason to check the batching, not a result to apply unread. Batches cut by issue number group by filing date, and issues filed in one sitting often do share a milestone. Confirm the reasons differ before applying.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

@@ -406,3 +406,5 @@ The one case that requires it is `rebase_in_progress` / `merge_error`, via `incl
 
 `-F json` and `--output json` are aliases on `glab mr view` / `glab mr list` / `glab ci list` / `glab ci get`; either works.
 `--output` reads more clearly in scripts.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

@@ -50,3 +50,5 @@ Goal: clear a small batch of easy open issues from the project issue tracker in 
 - One MR per invocation.
   If two clusters emerge,
   ship one and ask before starting the second.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

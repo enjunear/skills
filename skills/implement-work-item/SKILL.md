@@ -174,3 +174,5 @@ Then check each issue's total with `glab issue view <iid> --output json --jq .ti
 Rebasing or amending a pushed commit gives it a new SHA, and GitLab may log its time again.
 Don't rewrite pushed commits that carry a marker.
 `merge-train` rebases MRs on the server, so a batch MR it rebases may show doubled times.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

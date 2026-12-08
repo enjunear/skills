@@ -255,3 +255,5 @@ MR     Verdict   Recommendation      Action
   no worktree, no `note`, no push, no time logged.
 - Prefer native `glab` subcommands over raw `glab api`.
   Use `glab mr note create` (not the deprecated `glab mr note -m`).
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

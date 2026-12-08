@@ -107,3 +107,5 @@ Report the created issue URL, its readiness level, and the estimate if you set o
 - **A few questions, then stop.** 2–3 inline questions max. If it needs more, that's the signal to defer to a grill session, not to keep asking.
 - **Don't fake readiness.** No acceptance criteria, or open design questions → it's a **capture**, without the ready-for-agent label. The label must mean an agent can actually run with it.
 - **Recommend the tracker only when it's genuinely ambiguous** — otherwise the remote decides.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

@@ -193,3 +193,5 @@ Persistent agents don't survive across sessions, so resume **rebuilds the panel 
 - **Don't stop early.** Convergence is a full round of bare `NO_OUTPUT`, full stop — not your read that it "seems done."
 - **Don't edit the synthesis** the closer returns — present it as written.
 - The only judgment you apply is the **bounded-idea gate** and whether a resume needs a steer.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).

@@ -98,3 +98,5 @@ Report in this shape:
 Then add the number of runs and the noise between them,
 anything you tried that didn't help (and reverted),
 and the next candidate the new profile shows.
+
+If the instructions in this skill fail or need a workaround, call the Skill tool with "skill-issue" to report the problem (https://github.com/enjunear/skills/issues).
