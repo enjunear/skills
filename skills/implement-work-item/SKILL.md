@@ -16,6 +16,12 @@ Steps:
 
 3. Open a draft MR from the issue.
    GitLab creates the branch.
+
+   Target the branch the project normally merges into,
+   unless the work can't be built or tested without the changes in an MR that hasn't merged yet.
+   Only then stack it, by adding `--target-branch <that MR's source branch>`.
+   Working on issues one after another, or touching the same files, is not a reason to stack.
+
    ```bash
    glab mr create --related-issue <iid> --draft --copy-issue-labels \
      --remove-source-branch --assignee @me --fill --no-editor --yes
