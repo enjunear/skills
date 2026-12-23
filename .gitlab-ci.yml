@@ -1,9 +1,15 @@
-# Minimal CI: shellcheck the one shell script. Nothing else — the skills are
-# markdown, and formatting/prose linting would be noise.
+# Minimal CI: shellcheck the shell scripts, and catch the one SKILL.md mistake
+# a tool can see. Formatting/prose linting of the markdown would be noise.
 stages: [lint]
 
 shellcheck:
   stage: lint
   image: koalaman/shellcheck-alpine:stable
   script:
-    - shellcheck install.sh
+    - shellcheck install.sh scripts/*.sh
+
+skill-positional-params:
+  stage: lint
+  image: alpine:latest
+  script:
+    - scripts/lint-skill-positional-params.sh
