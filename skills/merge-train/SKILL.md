@@ -150,16 +150,25 @@ If 0, the source branch is current with target —
 > `merge_error` is still empty, and `has_conflicts` still describes the old head.
 > A changed `sha` is the proof.
 
-Record the head `sha`, rebase, then poll every 2s, max 120s,
-until `rebase_in_progress=false` **and** either the `sha` changed or `merge_error` is set:
+> ⏳ **Be patient with the rebase job.**
+> It waits in GitLab's background job queue, and under load it can sit there for several minutes before it runs.
+> A quiet MR after a minute or two is a busy queue, not a dropped request.
+> Send `glab mr rebase` **once**, then wait.
+> Don't resend it to hurry things along:
+> a second request lands in the same queue behind the first and only adds to the load.
+
+Record the head `sha`, rebase, then poll every 10s, max 15 minutes,
+until `rebase_in_progress=false` **and** either the `sha` changed or `merge_error` is set.
+Run the loop with the Bash tool's `run_in_background: true` and wait for its completion notice,
+because a foreground command stops after 10 minutes at most:
 
 ```bash
 mr="projects/:fullpath/merge_requests/<id>?include_rebase_in_progress=true"
 old=$(glab api "$mr" | jq -r '.sha')
 glab mr rebase <id> [--skip-ci]
 result=timeout
-for _ in $(seq 1 60); do
-  sleep 2
+for _ in $(seq 1 90); do
+  sleep 10
   j=$(glab api "$mr")
   [ "$(jq -r '.rebase_in_progress' <<<"$j")" = "false" ] || continue
   if [ "$(jq -r '.sha' <<<"$j")" != "$old" ]; then result=rebased; break; fi
@@ -171,8 +180,9 @@ echo "REBASE=$result"
 Outcome:
 - `rebased` → success, proceed to step 3
 - `failed` → conflict handler (step 2)
-- `timeout` → the rebase never ran or never finished.
-  Ask the user before touching this MR again.
+- `timeout` → the rebase still hasn't run after 15 minutes.
+  Ask the user before touching this MR again;
+  only then is resending the request worth considering.
 
 Step 1 only runs when `diverged_commits_count > 0`,
 so a successful rebase always produces a new `sha` and the loop can't wait out a no-op.
@@ -189,8 +199,9 @@ Branch on `--on-conflict`:
 
 ### 3. Wait for `detailed_merge_status` to settle
 
-After rebase / force-push, GitLab needs a moment to re-evaluate.
-Poll `detailed_merge_status` (richer than the legacy `merge_status`), up to 30s:
+After rebase / force-push, GitLab re-evaluates the MR and creates the new pipeline in background jobs,
+so under load this can take a while.
+Poll `detailed_merge_status` (richer than the legacy `merge_status`) every 5s, up to 3 minutes:
 
 ```bash
 glab mr view <id> --output json | jq '{detailed_merge_status, has_conflicts}'
@@ -202,6 +213,9 @@ glab mr view <id> --output json | jq '{detailed_merge_status, has_conflicts}'
 - `conflict` with `has_conflicts=false` → keep polling.
   Right after a rebase GitLab can briefly report `conflict` while it recomputes.
   Trust `conflict` only when `has_conflicts=true` agrees.
+- `ci_must_pass` while `head_pipeline.sha` isn't the new head `sha` (or there's no head pipeline yet) → keep polling.
+  GitLab reports it in the gap before it creates the new head's pipeline.
+  Trust it only once the head pipeline belongs to the new `sha`.
 - Anything else → proceed to step 4 anyway and let pre-flight produce a precise reason
 
 ### 4. Pre-flight checks (once, before setting auto-merge)
@@ -245,7 +259,7 @@ glab mr merge <id> --auto-merge -y
 > If you wait for CI yourself, you lose that built-in handoff and add latency before the next MR can start.
 >
 > Caveat: GitLab returns **HTTP 405 "Method Not Allowed"** if you call `merge` while `detailed_merge_status` is still `checking` after a force-push.
-> Handle this by polling `detailed_merge_status` for ~30s until it leaves `checking`
+> Handle this by going back to step 3 and polling `detailed_merge_status` until it leaves `checking`
 > (it'll usually go to `ci_still_running`, which is fine — auto-merge accepts that), then call merge.
 
 > ⚠️ **`glab mr merge --auto-merge` lies, just like `glab mr rebase`.**
