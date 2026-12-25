@@ -6,7 +6,7 @@ shellcheck:
   stage: lint
   image: koalaman/shellcheck-alpine:stable
   script:
-    - shellcheck install.sh scripts/*.sh
+    - shellcheck install.sh scripts/*.sh skills/*/scripts/*.sh
 
 skill-positional-params:
   stage: lint

@@ -1,6 +1,6 @@
 {
   "name": "enjunear-skills",
-  "description": "Michael Reeves's Claude Code skills for GitLab work: issues, milestones, implementing work items, reviewing and merging MRs, debate panels, and performance work.",
+  "description": "Michael Reeves's Claude Code skills for GitLab work: issues, milestones, implementing work items, reviewing and merging MRs, release notes, debate panels, and performance work.",
   "author": {
     "name": "Michael Reeves"
   },

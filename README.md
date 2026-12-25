@@ -92,6 +92,15 @@ The skill gives each issue without a milestone to a milestone, with the fact tha
 Read-only agents sort small batches of issues.
 The parent agent does all the changes, so changes do not occur at the same time, and one record shows each change.
 
+### `/release-notes` — write the release notes for a version
+
+The skill lists each change between two tags, on GitLab or GitHub, and writes notes for the people who use the project.
+Each change is an issue, an MR or PR, or a commit.
+The notes tell the reader what is different, what to do to upgrade, and which bugs are still open.
+
+A script checks that the notes cite each change one time.
+The skill does not make tags, and asks before it publishes.
+
 ### `/performance` — estimate, measure, then make code faster
 
 The skill is based on the [Performance Hints](https://abseil.io/fast/hints.html) of Jeff Dean and Sanjay Ghemawat.
